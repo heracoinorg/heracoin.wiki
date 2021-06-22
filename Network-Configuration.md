@@ -1,38 +1,38 @@
-This section contains advice about how to change your Bitcoin Core configuration to adapt it to your needs.
+This section contains advice about how to change your Heracoin Core configuration to adapt it to your needs.
 
-There are two ways to change your configuration. The first is to start Bitcoin Core with the options you want. For example, if you want to limit it to using one CPU core for signature verification, you can start Bitcoin Core like this:
+There are two ways to change your configuration. The first is to start Heracoin Core with the options you want. For example, if you want to limit it to using one CPU core for signature verification, you can start Heracoin Core like this:
 
-### Bitcoin Core daemon
-bitcoind -par=1 -daemon
+### Heracoin Core daemon
+heracoind -par=1 -daemon
 
-### Bitcoin Core GUI
-bitcoin-qt -par=1
+### Heracoin Core GUI
+heracoin-qt -par=1
 Once you’ve decided you like an option, you can add it to the Bitcoin Core configuration file. You can find that file in the following directories:
 
-Windows: %APPDATA%\Bitcoin\
+Windows: %APPDATA%\Heracoin\
 
-OSX: $HOME/Library/Application Support/Bitcoin/
+OSX: $HOME/Library/Application Support/Heracoin/
 
-Linux: $HOME/.bitcoin/
+Linux: $HOME/.hearacoin/
 
 To add an option to the configuration file, just remove its leading dash. You may also need to remove any quotation marks you used in your shell. For example, the -par option seen above would look like this in the configuration file:
 
 par=1
-A user-friendly configuration file generator is available here. If you have any questions about configuring Bitcoin Core, please stop by one of our forums or live chatrooms.
+A user-friendly configuration file generator is available here. If you have any questions about configuring Heracoin Core, please stop by one of our forums or live chatrooms.
 
 Reduce Storage
 It is possible to configure your node to to run in pruned mode in order to reduce storage requirements. This can reduce the disk usage from over 350GB to around 7GB.
 
 Running a node in pruned mode is incompatible with -txindex and -rescan. It also disables the RPC importwallet. Two RPCs that are available and potentially helpful, however, are importprunedfunds and removeprunedfunds.
 
-To enable block pruning set prune=N on the command line or in bitcoin.conf, where N is the number of MiB to allot for raw block and undo data.
+To enable block pruning set prune=N on the command line or in heracoin.conf, where N is the number of MiB to allot for raw block and undo data.
 
 A value of 0 disables pruning. The minimal value above 0 is 550. Your wallet is as secure with high values as it is with low ones. Higher values merely ensure that your node will not shut down upon blockchain reorganizations of more than 2 days - which are unlikely to happen in practice. In future releases, a higher value may also help the network as a whole because stored blocks could be served to other nodes.
 
 Reduce Traffic
 Some node operators need to deal with bandwidth caps imposed by their ISPs.
 
-By default, Bitcoin Core allows up to 125 connections to different peers, 8 of which are outbound. You can therefore have at most 117 inbound connections.
+By default, Heracoin Core allows up to 125 connections to different peers, 8 of which are outbound. You can therefore have at most 117 inbound connections.
 
 The default settings can result in relatively significant traffic consumption.
 
